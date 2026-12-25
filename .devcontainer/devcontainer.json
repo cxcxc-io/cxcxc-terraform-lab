@@ -1,0 +1,23 @@
+{
+  "name": "cxcxc-terraform-lab",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    // 在 Codespace 裡跑 Docker
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    // Terraform 版本固定，跟影片一樣
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "1.17.3",
+      "tflint": "none",
+      "terragrunt": "none"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["hashicorp.terraform"]
+    }
+  },
+  "portsAttributes": {
+    "8080": { "label": "cxcxc-web", "onAutoForward": "silent" },
+    "8081": { "label": "cxcxc-event", "onAutoForward": "silent" }
+  }
+}

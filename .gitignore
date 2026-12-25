@@ -1,0 +1,9 @@
+# 狀態檔：Terraform 記錄自己建過什麼，裡面可能有敏感內容，不進 Git
+*.tfstate
+*.tfstate.*
+
+# terraform init 下載的外掛
+.terraform/
+
+# 存成檔案的計畫
+*.tfplan
