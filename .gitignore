@@ -7,3 +7,6 @@
 
 # 存成檔案的計畫
 *.tfplan
+
+# 專案 ID 寫在這裡，不進 Git（後半用）
+terraform.tfvars
