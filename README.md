@@ -10,7 +10,7 @@
 
 1. 按右上角 **Use this template** → **Create a new repository**，建立你自己的 repo。
 2. 在你的 repo 按 **Code** → **Codespaces** → **Create codespace on main**。第一次大約等 3 分鐘，系統會裝好 Docker 和 Terraform。
-3. 如果跳出「您是否信任此資料夾中檔案的作者？」，按 **信任資料夾並繼續**，終端機才會打開。
+3. 如果跳出「您是否信任此資料夾中檔案的作者？」，按 **信任資料並繼續**，終端機才會打開。
 4. 在終端機確認兩個工具都能用：
 
    ```
