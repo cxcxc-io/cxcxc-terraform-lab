@@ -9,15 +9,19 @@
 ## 開始
 
 1. 按右上角 **Use this template** → **Create a new repository**，建立你自己的 repo。
-2. 在你的 repo 按 **Code** → **Codespaces** → **Create codespace on main**。第一次要等幾分鐘，系統會裝好 Docker 和 Terraform。
-3. 在終端機確認兩個工具都能用：
+2. 在你的 repo 按 **Code** → **Codespaces** → **Create codespace on main**。第一次大約等 3 分鐘，系統會裝好 Docker 和 Terraform。
+3. 如果跳出「您是否信任此資料夾中檔案的作者？」，按 **信任資料夾並繼續**，終端機才會打開。
+4. 在終端機確認兩個工具都能用：
 
    ```
    docker version
    terraform version
    ```
 
-4. 跟著影片，把設定寫進 `main.tf`。
+   Terraform 要是 1.17.3。
+
+5. 跟著影片，把設定寫進 `main.tf`。
+6. 網站跑起來之後，到下方的「連接埠」分頁，打開 8080，就會看到網站。
 
 ## 資料夾
 
