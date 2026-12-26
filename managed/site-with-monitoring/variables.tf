@@ -3,12 +3,6 @@ variable "project_id" {
   type        = string
 }
 
-variable "region" {
-  description = "放在哪個區域"
-  type        = string
-  default     = "asia-east1"
-}
-
 variable "notice" {
   description = "網站上的公告文字"
   type        = string

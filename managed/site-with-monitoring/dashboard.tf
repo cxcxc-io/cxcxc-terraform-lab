@@ -4,14 +4,20 @@ locals {
 
   charts = [
     {
+      title   = "打得開嗎（成功的比例）"
+      filter  = "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.label.check_id=\"${google_monitoring_uptime_check_config.web.uptime_check_id}\" AND resource.type=\"uptime_url\""
+      aligner = "ALIGN_FRACTION_TRUE"
+      reducer = "REDUCE_MEAN"
+    },
+    {
       title   = "有多少人在用（請求數）"
       filter  = "metric.type=\"run.googleapis.com/request_count\" AND ${local.run}"
       aligner = "ALIGN_RATE"
       reducer = "REDUCE_SUM"
     },
     {
-      title   = "有沒有出錯（5xx）"
-      filter  = "metric.type=\"run.googleapis.com/request_count\" AND metric.label.response_code_class=\"5xx\" AND ${local.run}"
+      title   = "有沒有出錯（4xx、5xx）"
+      filter  = "metric.type=\"run.googleapis.com/request_count\" AND metric.label.response_code_class=one_of(\"4xx\",\"5xx\") AND ${local.run}"
       aligner = "ALIGN_RATE"
       reducer = "REDUCE_SUM"
     },
@@ -26,12 +32,6 @@ locals {
       filter  = "metric.type=\"run.googleapis.com/container/instance_count\" AND ${local.run}"
       aligner = "ALIGN_MAX"
       reducer = "REDUCE_SUM"
-    },
-    {
-      title   = "打得開嗎（成功的比例）"
-      filter  = "metric.type=\"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.label.check_id=\"${google_monitoring_uptime_check_config.web.uptime_check_id}\" AND resource.type=\"uptime_url\""
-      aligner = "ALIGN_FRACTION_TRUE"
-      reducer = "REDUCE_MEAN"
     },
   ]
 }

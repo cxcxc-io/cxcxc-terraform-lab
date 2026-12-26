@@ -42,6 +42,17 @@
 
 3. 進到 `gcp` 資料夾，跟著影片寫設定。
 
+## 單元九、十：交給 GCP 代管與監控
+
+這兩個單元都在 Google Cloud 主控台用滑鼠操作，不用下載練習檔。建立部署作業時填：
+
+| 欄位 | 單元九 | 單元十 |
+|---|---|---|
+| Git 存放區 | `https://github.com/cxcxc-io/cxcxc-terraform-lab` | 同左 |
+| Git 目錄 | `managed/site` | `managed/site-with-monitoring` |
+
+輸入值直接打字，不用加引號。做完把部署作業刪掉，網站和監控會一起刪除。
+
 ## 資料夾
 
 | 位置 | 內容 |
@@ -49,6 +60,7 @@
 | `main.tf` | 環境設定，一開始是空的，跟著影片一段一段加 |
 | `.devcontainer/` | Codespace 的環境設定，不用改 |
 | `gcp/` | 後半的設定寫在這裡，一開始只有安裝腳本 |
+| `managed/` | 單元九、十給 GCP 代管用的設定，不用改 |
 | `solution/` | 前半做完的樣子，卡住時對照用 |
 | `solution/gcp/` | 後半做完的樣子，`backend.tf` 的 `PROJECT_ID` 要換成自己的專案 ID |
 | `solution/steps/` | 每一步要貼的設定，照單元編號排好，從這裡複製 |

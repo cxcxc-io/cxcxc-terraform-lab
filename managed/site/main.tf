@@ -9,12 +9,12 @@ terraform {
 
 provider "google" {
   project = var.project_id
-  region  = var.region
+  region  = "asia-east1" # 台灣
 }
 
 resource "google_cloud_run_v2_service" "web" {
   name     = "cxcxc-web"
-  location = var.region
+  location = "asia-east1"
 
   deletion_protection  = false # 練習用，才刪得掉
   invoker_iam_disabled = true  # 不用登入，客人直接打得開
