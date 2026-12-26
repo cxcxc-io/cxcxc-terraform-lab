@@ -1,0 +1,2 @@
+# 換掉 main.tf 裡 cxcxc-web 的名字那一行
+name = terraform.workspace == "default" ? "cxcxc-web" : "cxcxc-web-${terraform.workspace}"

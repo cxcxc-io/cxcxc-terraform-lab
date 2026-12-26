@@ -1,6 +1,6 @@
 terraform {
   backend "gcs" {
-    bucket = "cxcxc-tfstate-你的專案ID"
+    bucket = "cxcxc-tfstate-PROJECT_ID"
     prefix = "cxcxc-web"
   }
 }

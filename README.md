@@ -4,9 +4,9 @@
 
 公司網站 cxcxc-web 只有一位工程師知道怎麼開起來。這門課把網站的環境寫成 Terraform 設定，換誰來都建得出一樣的，改之前先看會動到什麼，有人手動改過也找得出來。
 
-目前放的是前半：在 Codespaces 裡用 Terraform 管 Docker，不用雲端帳號。
+前半在 Codespaces 裡用 Terraform 管 Docker，不用雲端帳號。後半在 Google Cloud Shell，把同一個網站放上 GCP。
 
-## 開始
+## 前半：Codespaces
 
 1. 按右上角 **Use this template** → **Create a new repository**，建立你自己的 repo。
 2. 在你的 repo 按 **Code** → **Codespaces** → **Create codespace on main**。第一次大約等 3 分鐘，系統會裝好 Docker 和 Terraform。
@@ -23,16 +23,37 @@
 5. 跟著影片，把設定寫進 `main.tf`。
 6. 網站跑起來之後，到下方的「連接埠」分頁，打開 8080，就會看到網站。
 
+## 後半：Cloud Shell
+
+需要一個練習用的 GCP 專案，而且已經連到帳單帳戶。課程用量很小，做完照單元八全部刪掉。
+
+1. 在 Google Cloud 主控台選好專案，按右上角的 Cloud Shell 圖示。跳出授權視窗時，確認是自己的帳號再授權。
+2. 下載練習檔，安裝跟前半同一版的 Terraform：
+
+   ```
+   git clone https://github.com/cxcxc-io/cxcxc-terraform-lab
+   cd cxcxc-terraform-lab
+   bash gcp/install-terraform.sh
+   source ~/.bashrc
+   terraform version
+   ```
+
+   要是 1.17.3。Cloud Shell 沒有內建 Terraform；安裝在家目錄，下次打開還在。
+
+3. 進到 `gcp` 資料夾，跟著影片寫設定。
+
 ## 資料夾
 
 | 位置 | 內容 |
 |---|---|
 | `main.tf` | 環境設定，一開始是空的，跟著影片一段一段加 |
 | `.devcontainer/` | Codespace 的環境設定，不用改 |
+| `gcp/` | 後半的設定寫在這裡，一開始只有安裝腳本 |
 | `solution/` | 前半做完的樣子，卡住時對照用 |
+| `solution/gcp/` | 後半做完的樣子，`backend.tf` 的 `PROJECT_ID` 要換成自己的專案 ID |
 | `solution/steps/` | 每一步要貼的設定，照單元編號排好，從這裡複製 |
 
-`terraform.tfstate` 是 Terraform 自己產生的狀態檔，裡面可能有敏感內容，已經設定不進 Git。
+`terraform.tfstate` 是 Terraform 自己產生的狀態檔，裡面可能有敏感內容，已經設定不進 Git。後半放專案 ID 的 `terraform.tfvars` 也一樣。
 
 ## 卡住時
 
@@ -48,4 +69,10 @@ terraform plan
 
 ```
 terraform destroy
+```
+
+後半還要刪掉放狀態檔的值區，順序是先 destroy，再刪值區：
+
+```
+gcloud storage rm --recursive gs://cxcxc-tfstate-$GOOGLE_CLOUD_PROJECT
 ```
