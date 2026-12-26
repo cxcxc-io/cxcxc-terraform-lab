@@ -19,4 +19,4 @@
 | 8-1 | [8-1-name.txt](8-1-name.txt) | `gcp/main.tf`，只複製第二行，換掉 `cxcxc-web` 的 `name` 那一行 |
 | 8-2 | [8-2-test.tfvars](8-2-test.tfvars) | `gcp/test.tfvars`（新增） |
 
-單元五到八在 Cloud Shell 操作。按上方的「開啟編輯器」，再按「Open Folder」選 `cxcxc-terraform-lab`，就看得到這些檔案。單元九、十不用貼設定。
+單元五到八在 Cloud Shell 操作。按上方的「開啟編輯器」，再按選單「File」→「Open Folder...」選 `cxcxc-terraform-lab`，就看得到這些檔案。單元九、十不用貼設定。

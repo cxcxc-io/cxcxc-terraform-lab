@@ -40,7 +40,7 @@
 
    要是 1.17.3。Cloud Shell 沒有內建 Terraform；安裝在家目錄，下次打開還在。
 
-3. 按 Cloud Shell 上方的「開啟編輯器」，再按「Open Folder」選 `cxcxc-terraform-lab`，跟著影片在 `gcp` 資料夾寫設定。
+3. 按 Cloud Shell 上方的「開啟編輯器」，再按選單「File」→「Open Folder...」選 `cxcxc-terraform-lab`，跟著影片在 `gcp` 資料夾寫設定。
 
 ## 單元九、十：交給 GCP 代管與監控
 
